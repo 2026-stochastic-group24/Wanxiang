@@ -1,0 +1,3 @@
+﻿numpy
+pandas
+# 版本提交前用 pip freeze 锁定

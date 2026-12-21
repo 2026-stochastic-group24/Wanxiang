@@ -1,0 +1,37 @@
+# hw3 · 随机过程期末作业（2026随机过程24组）
+
+- 组织：https://github.com/2026-stochastic-group24
+- 上游项目：SLAI-wanxiang-automl/Wanxiang（本仓库为其 Fork）
+- 截止日期：2026-12-23 17:00（推送仓库 + 邮件发助教）
+
+## 目录
+
+| 目录 | 内容 | 负责人 |
+| --- | --- | --- |
+| `q1_repro/` | 第一题：Agentic Workflow 复现（Route B + PVOD station00） | R2 |
+| `q2_compare/` | 第二题：方法比较与误差分析（≥3 方法 × ≥2 场景） | R2/R3 |
+| `q3_solution/` | 第三题：`solution.py`（fit/predict 接口）+ 实验 E1–E5 | R1 |
+| `report/` | 实验报告（含分工、引用） | R3 |
+| `slides/` | 汇报 PPT（7 分钟） | R3 |
+| `plan/` | 设计方案与排程 | 全员 |
+
+## 运行环境
+
+- Python ≥ 3.10，依赖见 `requirements.txt`（提交前锁定版本）
+- 第三题数据 `train.csv`（6.4 MB）不入库：置于 `q3_solution/` 本地运行目录，来源为学生包 `Wanxiang_PV_Student.zip`
+- 随机种子：42（所有涉及随机性的训练统一固定）
+
+## 第三题本地自测
+
+```bash
+cd q3_solution
+python run.py   # 输出 SeasonalNaive 与 solution 的本地验证 nMAE
+```
+
+基线锚点（本地验证口径）：SeasonalNaive 2.4727% / 原版岭回归 1.8383%。
+
+## 协作规范
+
+- `main` 只进可运行版本；个人分支 `r1-solution` / `r2-repro` / `r3-report`
+- 合入必须 PR + ≥1 人 review；commit 前缀 `[q1]/[q2]/[q3]/[doc]`
+- 每日 22:00 检查点；12-23 13:00 仓库冻结
