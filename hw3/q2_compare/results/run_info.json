@@ -1,0 +1,43 @@
+{
+  "python": "3.11.3",
+  "numpy": "1.24.3",
+  "pandas": "1.5.3",
+  "scikit_learn": "1.2.2",
+  "matplotlib": "3.7.1",
+  "duplicate_timestamp_policy": "keep last source row before upstream grid cleanup",
+  "station_sha256": "d2bbc9f43c657d311df92b47b9d022679be9e47a8937dd7ab18d76e50cf47235",
+  "q1_archive_sha256": {
+    "selection.json": "971671eded84af0c952f4ac34919749a04569c3f5bcebde98063bb79beef55f4",
+    "validation_SeasonalNaive.csv": "537157eb5aa1fb2dc4f055eff0a10d77d20285d0ea569b616d4aa6705614c177",
+    "validation_AutoRidge.csv": "03404c157266d9a95a89de949f24ce1aabf1312cbec0097606c92474a6e07825",
+    "test_comparison_forecasts.csv": "5fdb7baac54d4e94cf760b6093c2ce7b6805fc4149318210896778ea0b1df54c",
+    "validation_scores.csv": "f8cc94ed2216340a6063b365391ca4005c5f4efb51e4da0deeb1d3888749b112",
+    "test_comparison_scores.csv": "ae9a503dfb751fbde00fadc7df18b0c83d6fd6d05d6d954274b8b514c4fd3de2"
+  },
+  "data_rows": 15802,
+  "train_rows": 9481,
+  "h": 96,
+  "step": 96,
+  "boundaries": {
+    "train_end": "2019-04-08T19:30:00",
+    "validation_start": "2019-04-08T19:45:00",
+    "validation_end": "2019-05-11T17:30:00",
+    "test_start": "2019-05-11T17:45:00",
+    "test_end": "2019-06-13T15:45:00"
+  },
+  "inner_windows": 91,
+  "alpha_grid": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "selected_alpha": 100.0,
+  "validation_winner": "NWP-Ridge",
+  "scenario_train_windows": 96,
+  "stable_cv_p25": 0.08816527938339562,
+  "abrupt_change_p90": 0.8352458078581757,
+  "nighttime_included": true,
+  "case_origin": "2019-06-06T17:30:00",
+  "case_mean_mae": 0.70665475979896
+}
