@@ -21,7 +21,7 @@ python hw3/q2_compare/verify_results.py
 
 复核时发现原始 CSV 中 2019-01-01 01:15 有两条不同记录。与第一题归档 MASE 一致的清洗结果保留原文件内第二条记录。因此在调用原项目 `load_station()` 前，程序明确按原始行序保留重复时间戳的最后一条记录，确保不同 pandas 排序实现下的数据选择一致。其余去除缺口及完整时间网格校验沿用原流程。
 
-可使用 `--station`、`--q1-results`、`--output` 指定其他位置。默认输出至 `hw3/q2_compare/results/`。NWP-Ridge 的训练、验证和绘图均为确定性过程，无随机抽样。第一题涉及 AutoML 搜索及绘图时的随机设置参见其复现记录。
+可使用 `--station`、`--q1-results`、`--output` 指定其他位置。默认输出至 `hw3/q2_compare/results/`。NWP-Ridge 的训练、验证和绘图均为确定性过程，无随机抽样。第一题涉及 AutoML 搜索及绘图时的随机设置参见 `report/实验报告.md` 第一题章节。
 
 `verify_results.py` 以本次实验的第一题 AutoRidge 配置与完整归档为复核对象，检查文件 SHA-256、输入时间网格、逐点预测值及误差、训练内超参选择、逐窗与分组结果。文件 SHA-256 按字节计算，若 Git 的换行符转换导致文件字节变化，请在数据内容与第一题配置一致的前提下，按上述顺序先运行 `compare.py` 再核验。AutoRidge 配置发生改变时需要核对等效模型公式，并重新确认报告中的结果。
 
@@ -32,7 +32,6 @@ python hw3/q2_compare/verify_results.py
 | `compare.py` | 完整的训练期调参、冻结系数滚动预测、场景分类、指标计算和绘图程序 |
 | `verify_results.py` | 独立复算三个模型的逐点预测、训练期调参、误差指标与天气场景，验证归档文件完整性 |
 | `requirements.txt` | 实测 Python 3.11.3 环境的直接依赖及数值计算相关依赖版本 |
-| `第二题分析.md` | 可直接并入实验报告的第二题正文及参考文献 |
 | `results/run_info.json` | 环境、数据分界、超参、场景阈值、最差窗口 |
 | `results/tuning_scores.csv` | 91 个训练内滚动窗口的超参比较 |
 | `results/validation_scores.csv`、`test_scores.csv` | 全量误差与验证集排名 |
@@ -64,4 +63,4 @@ python hw3/q2_compare/verify_results.py
 
 ## 并入小组仓库
 
-将整个 `hw3/q2_compare/` 目录放进小组 Fork。报告正文在 `第二题分析.md`，合并到现有报告的第二题章节即可。若组内报告已经更新，保留组员最新的其他章节。结果图可用于小组完整 PPT。请在成员分工表填写实际负责人姓名及其任务，例如第二题模型实现与滚动评测、天气场景划分及误差归因。
+将整个 `hw3/q2_compare/` 目录放进小组 Fork。第二题报告正文已并入 `report/实验报告.md` 第二题章节（原独立分析文档按要求不再保留）。结果图可用于小组完整 PPT。请在成员分工表填写实际负责人姓名及其任务，例如第二题模型实现与滚动评测、天气场景划分及误差归因。
