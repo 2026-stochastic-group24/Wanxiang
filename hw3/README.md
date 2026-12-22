@@ -30,6 +30,19 @@ python run.py   # 输出 SeasonalNaive 与 solution 的本地验证 nMAE
 
 基线锚点（本地验证口径）：SeasonalNaive 2.4727% / 原版岭回归 1.8383%。
 
+## 第二题运行与独立复核
+
+```bash
+python hw3/q2_compare/compare.py          # 重跑全部实验（默认输出 q2_compare/results/）
+python hw3/q2_compare/verify_results.py   # 独立复核归档数字（需先跑 compare.py，见 q2_compare/README.md 字节校验说明）
+```
+
+锁定环境 Python 3.11.3；已在 Python 3.13.5 / pandas 2.3.3 实测 compare+verify 全通过（2026-12-22 全面检查）。
+
+## 状态（2026-12-22）
+
+三题全部成稿入 main：报告 v0.6（report/初步报告.md）、PPT v1（slides/汇报v1.pptx）；第三题 solution.py 边界审计 20/20、第二题 verify 全 PASS、跨文档数字一致性核对全通过（审计脚本：q3_solution/experiments/audit_*.py）。
+
 ## 协作规范
 
 - `main` 只进可运行版本；个人分支 `r1-solution` / `r2-repro` / `r3-report`
