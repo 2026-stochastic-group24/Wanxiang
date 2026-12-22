@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""跨文档数字一致性核对：csv 归档 vs 实验记录.md vs 实验报告.md vs PPT 文本。"""
+"""跨文档数字一致性核对：csv 归档 vs 实验报告.md vs PPT 文本（报告已自包含，不再核对已删除的实验记录）。"""
 import re
 from pathlib import Path
 import pandas as pd
@@ -17,21 +17,19 @@ def check(name, cond, detail=''):
 # ---- E1: csv vs 报告表格 ----
 e1 = pd.read_csv(work / 'e1_final_table.csv')
 report = (repo / 'report' / '实验报告.md').read_text(encoding='utf-8')
-rec = (repo / 'q3_solution' / '实验记录.md').read_text(encoding='utf-8')
 for _, r in e1.iterrows():
     m = r.model if r.model != 'ens3_L2' else 'ens3+L2'
     for col, key in [('inner_full', None), ('inner_nov', None), ('outer12', None)]:
         v = f'{r[col]:.4f}'
         check(f'E1 {m} {col}={v} 在报告', v in report, '' if v in report else '(报告缺失)')
-        check(f'E1 {m} {col}={v} 在实验记录', v in rec or f'{r[col]:.3f}' in rec)
 
-# ---- E2: 从 csv 重算 vs 实验记录表 ----
+# ---- E2: 从 csv 重算 vs 报告表（季节均值口径） ----
 e2 = pd.read_csv(work / 'e2_seasonal_results.csv')
 piv = e2.pivot_table(index=['season', 'model'], columns='site', values='nmae', aggfunc='mean')
+piv['avg'] = piv.mean(axis=1)
 for (season, model), row in piv.iterrows():
-    for site in 'ABC':
-        v3 = f'{row[site]:.3f}'
-        check(f'E2 {season}/{model}/{site}={v3}', v3 in rec)
+    v3 = f'{row["avg"]:.3f}'
+    check(f'E2 {season}/{model}/avg={v3} 在报告', v3 in report)
 # 差值结论
 g = e2[e2.model == 'gbm'].groupby(['season', 'window', 'site']).nmae.mean()
 r = e2[e2.model == 'ridge0'].groupby(['season', 'window', 'site']).nmae.mean()

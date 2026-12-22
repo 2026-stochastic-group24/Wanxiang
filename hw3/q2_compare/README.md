@@ -32,7 +32,6 @@ python hw3/q2_compare/verify_results.py
 | `compare.py` | 完整的训练期调参、冻结系数滚动预测、场景分类、指标计算和绘图程序 |
 | `verify_results.py` | 独立复算三个模型的逐点预测、训练期调参、误差指标与天气场景，验证归档文件完整性 |
 | `requirements.txt` | 实测 Python 3.11.3 环境的直接依赖及数值计算相关依赖版本 |
-| `第二题分析.md` | 可直接并入实验报告的第二题正文及参考文献 |
 | `results/run_info.json` | 环境、数据分界、超参、场景阈值、最差窗口 |
 | `results/tuning_scores.csv` | 91 个训练内滚动窗口的超参比较 |
 | `results/validation_scores.csv`、`test_scores.csv` | 全量误差与验证集排名 |
@@ -64,4 +63,4 @@ python hw3/q2_compare/verify_results.py
 
 ## 并入小组仓库
 
-将整个 `hw3/q2_compare/` 目录放进小组 Fork。报告正文在 `第二题分析.md`，合并到现有报告的第二题章节即可。若组内报告已经更新，保留组员最新的其他章节。结果图可用于小组完整 PPT。请在成员分工表填写实际负责人姓名及其任务，例如第二题模型实现与滚动评测、天气场景划分及误差归因。
+将整个 `hw3/q2_compare/` 目录放进小组 Fork。第二题报告正文已并入 `report/实验报告.md` 第二题章节（原独立分析文档按要求不再保留）。结果图可用于小组完整 PPT。请在成员分工表填写实际负责人姓名及其任务，例如第二题模型实现与滚动评测、天气场景划分及误差归因。
