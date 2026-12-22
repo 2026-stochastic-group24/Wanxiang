@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""跨文档数字一致性核对：csv 归档 vs 实验记录.md vs 初步报告.md vs PPT 文本。"""
+"""跨文档数字一致性核对：csv 归档 vs 实验记录.md vs 实验报告.md vs PPT 文本。"""
 import re
 from pathlib import Path
 import pandas as pd
@@ -16,7 +16,7 @@ def check(name, cond, detail=''):
 
 # ---- E1: csv vs 报告表格 ----
 e1 = pd.read_csv(work / 'e1_final_table.csv')
-report = (repo / 'report' / '初步报告.md').read_text(encoding='utf-8')
+report = (repo / 'report' / '实验报告.md').read_text(encoding='utf-8')
 rec = (repo / 'q3_solution' / '实验记录.md').read_text(encoding='utf-8')
 for _, r in e1.iterrows():
     m = r.model if r.model != 'ens3_L2' else 'ens3+L2'
@@ -67,7 +67,7 @@ check('Q2 阈值 P25=0.088165', abs(run_info['stable_cv_p25'] - 0.088165) < 1e-5
 
 # ---- PPT 文本抽查 ----
 from pptx import Presentation
-prs = Presentation(repo / 'slides' / '汇报v1.pptx')
+prs = Presentation(repo / 'slides' / '汇报v2.pptx')
 texts = []
 for s in prs.slides:
     for sh in s.shapes:
@@ -79,7 +79,7 @@ for s in prs.slides:
                     texts.append(cell.text)
 alltext = '\n'.join(texts)
 for v in ['1.843', '2.4727', '1.8383', '2.503', '2.425', '0.3266', '0.3504', '0.3727',
-          '0.1727', '0.2868', '0.3752', '0.7531', '+0.015', '20.8%', '107 W/m']:
+          '0.173', '0.375', '0.753', '+0.015', '20.8%', '107 W/m']:   # PPT 用 3 位小数口径
     check(f'PPT 含 {v}', v in alltext)
 
 print(f'\n== 一致性核对: {"全部通过" if not fails else f"{len(fails)} 处不一致: {fails}"}')

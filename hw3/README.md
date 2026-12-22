@@ -9,11 +9,10 @@
 | 目录 | 内容 | 负责人 |
 | --- | --- | --- |
 | `q1_repro/` | 第一题：Agentic Workflow 复现（Route B + PVOD station00） | R2 |
-| `q2_compare/` | 第二题：方法比较与误差分析（≥3 方法 × ≥2 场景） | R2/R3 |
-| `q3_solution/` | 第三题：`solution.py`（fit/predict 接口）+ 实验 E1–E5 | R1 |
+| `q2_compare/` | 第二题：方法比较与误差分析（3 方法 × 3 场景） | R2/R3 |
+| `q3_solution/` | 第三题：`solution.py`（fit/predict 接口）+ 实验 E1–E4 | R1 |
 | `report/` | 实验报告（含分工、引用） | R3 |
 | `slides/` | 汇报 PPT（7 分钟） | R3 |
-| `plan/` | 设计方案与排程 | 全员 |
 
 ## 运行环境
 
@@ -41,7 +40,7 @@ python hw3/q2_compare/verify_results.py   # 独立复核归档数字（需先跑
 
 ## 状态（2026-12-22）
 
-三题全部成稿入 main：报告 v0.6（report/初步报告.md）、PPT v2（slides/汇报v2.pptx，主张式标题+原生图形版）；第三题 solution.py 边界审计 20/20、第二题 verify 全 PASS、跨文档数字一致性核对全通过（审计脚本：q3_solution/experiments/audit_*.py）。
+三题全部成稿入 main：实验报告（report/实验报告.md）、PPT（slides/汇报v2.pptx）；第三题 solution.py 边界审计 20/20、第二题 verify 全 PASS、跨文档数字一致性核对全通过（审计脚本：q3_solution/experiments/audit_*.py）。仓库仅含提交要求的四类交付物（报告/可运行代码/依赖说明/PPT）及支撑它们的实验产物。
 
 ## 协作规范
 
