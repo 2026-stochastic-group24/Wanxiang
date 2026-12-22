@@ -41,7 +41,7 @@ python hw3/q2_compare/verify_results.py   # 独立复核归档数字（需先跑
 
 ## 状态（2026-12-22）
 
-三题全部成稿入 main：报告 v0.6（report/初步报告.md）、PPT v1（slides/汇报v1.pptx）；第三题 solution.py 边界审计 20/20、第二题 verify 全 PASS、跨文档数字一致性核对全通过（审计脚本：q3_solution/experiments/audit_*.py）。
+三题全部成稿入 main：报告 v0.6（report/初步报告.md）、PPT v2（slides/汇报v2.pptx，主张式标题+原生图形版）；第三题 solution.py 边界审计 20/20、第二题 verify 全 PASS、跨文档数字一致性核对全通过（审计脚本：q3_solution/experiments/audit_*.py）。
 
 ## 协作规范
 

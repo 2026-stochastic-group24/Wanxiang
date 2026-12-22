@@ -1,11 +1,12 @@
 ﻿# -*- coding: utf-8 -*-
 """PPT 内容 QA：形状边界、重叠检测、文本溢出粗估。"""
+import sys
 from pathlib import Path
 from pptx import Presentation
 from pptx.util import Emu
 
 HERE = Path(__file__).resolve().parent
-prs = Presentation(HERE / '汇报v1.pptx')
+prs = Presentation(HERE / (sys.argv[1] if len(sys.argv) > 1 else '汇报v2.pptx'))
 SW, SH = prs.slide_width, prs.slide_height
 
 def inch(v):
