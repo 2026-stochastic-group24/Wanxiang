@@ -3,6 +3,8 @@ pandas==2.3.3
 scikit-learn==1.10.0
 matplotlib==3.11.2
 python-pptx==1.0.2
+pypdf==7.4.2
+# pypdf 仅审计脚本（audit_consistency.py 读报告 PDF 文本）需要
 # matplotlib 仅实验/绘图脚本需要（e4_failure_case.py、make_evidence_figs.py、slides/build_ppt.py 另需 python-pptx）；solution.py 本体仅需 numpy+pandas+scikit-learn
 # 第三题 ens3 需要 scikit-learn（HistGradientBoostingRegressor）；缺失时 solution.py 自动降级为 ridge+bmedian 两模型均值
 # 完整锁定见 q1_repro/pip_freeze 与运行说明；Python 3.13.5

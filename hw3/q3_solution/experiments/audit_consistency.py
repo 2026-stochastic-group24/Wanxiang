@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""跨文档数字一致性核对：csv 归档 vs 实验报告.md vs PPT 文本（报告已自包含，不再核对已删除的实验记录）。"""
+"""跨文档数字一致性核对：csv 归档 vs 实验报告.pdf（pypdf 抽文本） vs PPT 文本。"""
 import re
 from pathlib import Path
 import pandas as pd
@@ -16,7 +16,9 @@ def check(name, cond, detail=''):
 
 # ---- E1: csv vs 报告表格 ----
 e1 = pd.read_csv(work / 'e1_final_table.csv')
-report = (repo / 'report' / '实验报告.md').read_text(encoding='utf-8')
+from pypdf import PdfReader
+report = '\n'.join((pg.extract_text() or '') for pg in
+                   PdfReader(str(repo / 'report' / '实验报告.pdf')).pages)
 for _, r in e1.iterrows():
     m = r.model if r.model != 'ens3_L2' else 'ens3+L2'
     for col, key in [('inner_full', None), ('inner_nov', None), ('outer12', None)]:
