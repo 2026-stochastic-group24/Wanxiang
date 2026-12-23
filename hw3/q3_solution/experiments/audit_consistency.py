@@ -67,7 +67,7 @@ check('Q2 阈值 P25=0.088165', abs(run_info['stable_cv_p25'] - 0.088165) < 1e-5
 
 # ---- PPT 文本抽查 ----
 from pptx import Presentation
-prs = Presentation(repo / 'slides' / '汇报v2.pptx')
+prs = Presentation(repo / 'slides' / '光伏次日功率预测汇报.pptx')
 texts = []
 for s in prs.slides:
     for sh in s.shapes:
