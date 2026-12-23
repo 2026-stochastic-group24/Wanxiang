@@ -38,9 +38,9 @@ python hw3/q2_compare/verify_results.py   # 独立复核归档数字（需先跑
 
 锁定环境 Python 3.11.3；已在 Python 3.13.5 / pandas 2.3.3 实测 compare+verify 全通过（2026-12-22 全面检查）。
 
-## 状态（2026-12-22）
+## 状态（2026-12-23）
 
-三题全部成稿入 main：实验报告（report/实验报告.pdf，定稿 v0.9）、PPT（slides/汇报v2.pptx）；第三题 solution.py 边界审计 20/20、第二题 verify 全 PASS、跨文档数字一致性核对全通过（审计脚本：q3_solution/experiments/audit_*.py）。仓库仅含提交要求的四类交付物（报告/可运行代码/依赖说明/PPT）及支撑它们的实验产物。
+三题全部成稿入 main：实验报告（report/实验报告.pdf，定稿 v1.1：章节编号修复、补嵌 6 图、外部引用清零）、PPT（slides/汇报v2.pptx，修正版，仓库版无演讲者备注）；第三题 solution.py 边界审计 20/20（锁定环境 sklearn 1.10.0 下 nMAE 锚定 1.8426）、第二题 verify 全 PASS、跨文档数字一致性核对全通过（审计脚本：q3_solution/experiments/audit_*.py）。仓库仅含提交要求的四类交付物（报告/可运行代码/依赖说明/PPT）及支撑它们的实验产物。
 
 ## 协作规范
 
